@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For Anjaliii 💐</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&amp;family=Dancing+Script:wght@400;700&amp;family=Quicksand:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    
+    .font-playfair { font-family: 'Playfair Display', serif; }
+    .font-dancing { font-family: 'Dancing Script', cursive; }
+    .font-quicksand { font-family: 'Quicksand', sans-serif; }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(2deg); }
+    }
+    
+    @keyframes sparkle {
+      0%, 100% { opacity: 0; transform: scale(0); }
+      50% { opacity: 1; transform: scale(1); }
+    }
+    
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+    
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    @keyframes petal-fall {
+      0% { transform: translateY(-10%) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(110%) rotate(720deg); opacity: 0; }
+    }
+    
+    .float-animation { animation: float 3s ease-in-out infinite; }
+    .heartbeat { animation: heartbeat 1.5s ease-in-out infinite; }
+    .fade-in-up { animation: fadeInUp 0.8s ease-out forwards; }
+    
+    .flower-card {
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      cursor: pointer;
+    }
+    
+    .flower-card:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    }
+    
+    .flower-card.selected {
+      ring: 4px;
+      ring-color: #ec4899;
+      transform: scale(1.05);
+    }
+    
+    .bouquet-flower {
+      animation: float 2s ease-in-out infinite;
+    }
+    
+    .sparkle {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background: radial-gradient(circle, #fff 0%, transparent 70%);
+      border-radius: 50%;
+      animation: sparkle 2s ease-in-out infinite;
+    }
+    
+    .petal {
+      position: fixed;
+      width: 15px;
+      height: 15px;
+      background: linear-gradient(135deg, #fecdd3 0%, #fda4af 100%);
+      border-radius: 50% 0 50% 50%;
+      animation: petal-fall linear forwards;
+      pointer-events: none;
+      z-index: 1000;
+    }
+    
+    .letter-bg {
+      background: linear-gradient(135deg, #fef7f0 0%, #fff5f5 50%, #fef2f8 100%);
+    }
+    
+    .love-letter {
+      background-image: url('https://cdn.phototourl.com/uploads/2026-02-14-c4d4b28f-37df-499b-867f-a8d8ea68909e.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      box-shadow: 
+        0 4px 6px rgba(0,0,0,0.05),
+        0 10px 20px rgba(0,0,0,0.08),
+        inset 0 -2px 5px rgba(0,0,0,0.02);
+      position: relative;
+    }
+    
+    .love-letter::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(135deg, rgba(255, 251, 245, 0.75) 0%, rgba(255, 245, 245, 0.7) 50%, rgba(254, 242, 248, 0.75) 100%);
+      pointer-events: none;
+    }
+    
+    .gradient-text {
+      background: linear-gradient(135deg, #ec4899 0%, #f43f5e 50%, #dc2626 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .bouquet-container {
+      position: relative;
+      min-height: 400px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+    }
+
+    .bouquet-wrapper {
+      position: relative;
+      width: 280px;
+      height: 350px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+    }
+
+    #bouquet-display {
+      position: relative;
+      width: 100%;
+      height: 280px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .bouquet-stem-group {
+      position: absolute;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      bottom: 0;
+    }
+
+    .bouquet-flower {
+      display: inline-block;
+      line-height: 1;
+    }
+
+    .stem {
+      width: 2px;
+      background: linear-gradient(180deg, #22c55e 0%, #16a34a 100%);
+    }
+
+    .bouquet-wrap {
+      background: linear-gradient(180deg, #fef3c7 0%, #fde68a 50%, #f59e0b 100%);
+      width: 120px;
+      height: 60px;
+      margin-top: -10px;
+      clip-path: polygon(20% 0%, 80% 0%, 100% 100%, 0% 100%);
+      position: relative;
+      z-index: 10;
+    }
+
+    .ribbon {
+      position: absolute;
+      bottom: -25px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100px;
+      height: 50px;
+      background: linear-gradient(90deg, #ec4899 0%, #f472b6 50%, #ec4899 100%);
+      border-radius: 0 0 50px 50px;
+      box-shadow: 0 4px 10px rgba(236, 72, 153, 0.3);
+    }
+
+    .ribbon::before,
+    .ribbon::after {
+      content: '';
+      position: absolute;
+      bottom: 15px;
+      width: 40px;
+      height: 60px;
+      background: linear-gradient(135deg, #ec4899 0%, #f472b6 100%);
+      border-radius: 50%;
+    }
+
+    .ribbon::before { left: -30px; transform: rotate(-40deg); box-shadow: -5px 5px 8px rgba(0,0,0,0.1); }
+    .ribbon::after { right: -30px; transform: rotate(40deg); box-shadow: 5px 5px 8px rgba(0,0,0,0.1); }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full overflow-auto">
+  <div id="app" class="min-h-full w-full"><!-- Main Page -->
+   <div id="main-page" class="min-h-full w-full" style="background: linear-gradient(135deg, #fdf2f8 0%, #fce7f3 30%, #fbcfe8 60%, #f9a8d4 100%);"><!-- Floating Hearts Background -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none">
+     <div class="absolute top-10 left-10 text-6xl opacity-20 float-animation" style="animation-delay: 0s;">
+      💕
+     </div>
+     <div class="absolute top-20 right-20 text-4xl opacity-20 float-animation" style="animation-delay: 0.5s;">
+      💗
+     </div>
+     <div class="absolute bottom-40 left-20 text-5xl opacity-20 float-animation" style="animation-delay: 1s;">
+      💖
+     </div>
+     <div class="absolute bottom-20 right-10 text-4xl opacity-20 float-animation" style="animation-delay: 1.5s;">
+      💝
+     </div>
+     <div class="absolute top-40 left-1/3 text-3xl opacity-15 float-animation" style="animation-delay: 2s;">
+      ✨
+     </div>
+     <div class="absolute top-60 right-1/3 text-3xl opacity-15 float-animation" style="animation-delay: 2.5s;">
+      💫
+     </div>
+    </div>
+    <div class="relative z-10 px-4 py-8 md:py-12"><!-- Header -->
+     <header class="text-center mb-8 md:mb-12 fade-in-up">
+      <div class="inline-block mb-4"><span class="text-5xl md:text-7xl heartbeat">💐</span>
+      </div>
+      <h1 id="main-title" class="font-dancing text-4xl md:text-6xl lg:text-7xl gradient-text mb-3">For You, Anjaliii</h1>
+      <p class="font-quicksand text-lg md:text-xl text-pink-700 max-w-md mx-auto">Pick your favorite flowers and create your perfect Valentine's bouquet 🌸</p>
+     </header><!-- Flower Selection -->
+     <section class="max-w-6xl mx-auto mb-8 md:mb-12">
+      <h2 class="font-playfair text-2xl md:text-3xl text-center text-pink-800 mb-6 md:mb-8">✨ Choose Your Flowers ✨</h2>
+      <div id="flower-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6"><!-- Flowers will be rendered here -->
+      </div>
+     </section><!-- Selected Count -->
+     <div class="text-center mb-6">
+      <p id="selection-count" class="font-quicksand text-pink-700 text-lg">Selected: <span class="font-bold text-pink-600">0</span> flowers</p>
+     </div><!-- Create Bouquet Button -->
+     <div class="text-center mb-12"><button id="create-btn" onclick="createBouquet()" class="font-quicksand font-semibold text-lg md:text-xl px-8 md:px-12 py-4 md:py-5 bg-gradient-to-r from-pink-500 via-rose-500 to-red-500 text-white rounded-full shadow-lg hover:shadow-2xl transform hover:scale-105 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100" disabled> 🌷 Create My Bouquet 🌷 </button>
+      <p class="mt-3 font-quicksand text-pink-600 text-sm">Select at least 3 flowers to create your bouquet</p>
+     </div>
+    </div>
+   </div><!-- Reveal Page (Hidden Initially) -->
+   <div id="reveal-page" class="min-h-full w-full letter-bg hidden"><!-- Back Button --> <button onclick="goBack()" class="fixed top-4 left-4 z-50 font-quicksand px-4 py-2 bg-white/80 backdrop-blur-sm rounded-full shadow-md hover:bg-white transition-all text-pink-600 hover:text-pink-700"> ← Back to Flowers </button>
+    <div class="min-h-full w-full px-4 py-12 md:py-16 flex flex-col items-center justify-center"><!-- Bouquet Display -->
+     <div class="mb-8 md:mb-12 fade-in-up">
+      <h2 class="font-dancing text-3xl md:text-5xl gradient-text text-center mb-6">Your Beautiful Bouquet 💐</h2>
+      <div class="bouquet-container">
+       <div class="bouquet-wrapper">
+        <div id="bouquet-display"><!-- Bouquet flowers will appear here -->
+        </div>
+        <div class="bouquet-wrap"></div>
+        <div class="ribbon"></div>
+       </div>
+      </div>
+     </div><!-- Love Letter -->
+     <div class="w-full max-w-2xl fade-in-up" style="animation-delay: 0.3s;">
+      <div class="love-letter rounded-2xl p-6 md:p-10 mx-4 relative overflow-hidden"><!-- Decorative corners -->
+       <div class="absolute top-3 left-3 text-2xl opacity-30 relative z-20">
+        🌹
+       </div>
+       <div class="absolute top-3 right-3 text-2xl opacity-30 relative z-20">
+        🌹
+       </div>
+       <div class="absolute bottom-3 left-3 text-2xl opacity-30 relative z-20">
+        💕
+       </div>
+       <div class="absolute bottom-3 right-3 text-2xl opacity-30 relative z-20">
+        💕
+       </div><!-- Letter Content -->
+       <div class="text-center mb-6 relative z-20"><span class="text-4xl">💌</span>
+       </div>
+       <h3 id="letter-greeting" class="font-dancing text-3xl md:text-4xl text-pink-600 mb-6 relative z-20">Dear Anjaliii,</h3>
+       <div class="font-quicksand text-gray-700 text-base md:text-lg leading-relaxed space-y-4 relative z-20">
+        <p>There is a lotttt to say to you. Idk when.</p>
+        <p>Just know that <span class="text-pink-600 font-semibold">you're the best thing happened to me</span> in my whole life.</p>
+        <p>I love that day this delicate flower came into my life &amp; changed my life forever. 🌸</p>
+        <p>The way you take care of me, the way you assure me, the way you do things for me every time!!!!! 💖</p>
+        <p class="text-pink-600 font-semibold text-xl">I just keep falling for you harder!!!</p>
+        <p>You're amazing !!! ✨</p>
+       </div>
+       <div class="mt-8 text-center relative z-20">
+        <p class="font-quicksand text-gray-600 mb-2">Thank You Anjaliiiiii 🥺💕</p>
+        <p class="font-dancing text-2xl md:text-3xl gradient-text font-bold mb-4">I LOVEEEEE YOUUUUU SOOOOOOOO MUCHHHHHHHH ANJALIIIIIIII</p>
+        <p class="text-5xl heartbeat">❤️‍🔥</p>
+       </div>
+       <div class="mt-8 text-right relative z-20">
+        <p class="font-dancing text-2xl text-pink-700">- Your DHRUV 💝</p>
+       </div>
+      </div>
+     </div><!-- Final Hearts -->
+     <div class="mt-8 text-center fade-in-up" style="animation-delay: 0.6s;">
+      <p class="font-dancing text-2xl text-pink-600 mb-4">Forever &amp; Always</p>
+      <div class="flex justify-center gap-2 text-3xl"><span class="heartbeat" style="animation-delay: 0s;">💗</span> <span class="heartbeat" style="animation-delay: 0.2s;">💖</span> <span class="heartbeat" style="animation-delay: 0.4s;">💕</span> <span class="heartbeat" style="animation-delay: 0.6s;">💝</span> <span class="heartbeat" style="animation-delay: 0.8s;">💗</span>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+  <script>
+    // Flower data
+    const flowers = [
+      { id: 1, name: 'Red Rose', emoji: '🌹', color: '#dc2626', meaning: 'Deep Love' },
+      { id: 2, name: 'Pink Rose', emoji: '🌷', color: '#ec4899', meaning: 'Grace & Admiration' },
+      { id: 3, name: 'Sunflower', emoji: '🌻', color: '#eab308', meaning: 'Adoration' },
+      { id: 4, name: 'Cherry Blossom', emoji: '🌸', color: '#f9a8d4', meaning: 'New Beginnings' },
+      { id: 5, name: 'Hibiscus', emoji: '🌺', color: '#f43f5e', meaning: 'Delicate Beauty' },
+      { id: 6, name: 'White Flower', emoji: '💮', color: '#fef3c7', meaning: 'Purity' },
+      { id: 7, name: 'Tulip', emoji: '🌷', color: '#f472b6', meaning: 'Perfect Love' },
+      { id: 8, name: 'Bouquet', emoji: '💐', color: '#a855f7', meaning: 'Mixed Emotions' },
+      { id: 9, name: 'Blossom', emoji: '🌼', color: '#fbbf24', meaning: 'Cheerfulness' },
+      { id: 10, name: 'Lotus', emoji: '🪷', color: '#fb7185', meaning: 'Enlightenment' },
+      { id: 11, name: 'Rosette', emoji: '🏵️', color: '#f59e0b', meaning: 'Achievement' },
+      { id: 12, name: 'Heart Flower', emoji: '💝', color: '#ec4899', meaning: 'Love Gift' }
+    ];
+
+    let selectedFlowers = [];
+
+    const defaultConfig = {
+      recipient_name: 'Anjaliii',
+      sender_name: 'DHRUV',
+      primary_color: '#ec4899',
+      secondary_color: '#fdf2f8',
+      text_color: '#831843',
+      accent_color: '#f43f5e',
+      button_color: '#ec4899',
+      font_family: 'Quicksand'
+    };
+
+    let config = { ...defaultConfig };
+
+    // Initialize Element SDK
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange: async (newConfig) => {
+          config = { ...defaultConfig, ...newConfig };
+          updateUI();
+        },
+        mapToCapabilities: (cfg) => ({
+          recolorables: [
+            {
+              get: () => cfg.primary_color || defaultConfig.primary_color,
+              set: (v) => { cfg.primary_color = v; window.elementSdk.setConfig({ primary_color: v }); }
+            },
+            {
+              get: () => cfg.secondary_color || defaultConfig.secondary_color,
+              set: (v) => { cfg.secondary_color = v; window.elementSdk.setConfig({ secondary_color: v }); }
+            },
+            {
+              get: () => cfg.text_color || defaultConfig.text_color,
+              set: (v) => { cfg.text_color = v; window.elementSdk.setConfig({ text_color: v }); }
+            },
+            {
+              get: () => cfg.accent_color || defaultConfig.accent_color,
+              set: (v) => { cfg.accent_color = v; window.elementSdk.setConfig({ accent_color: v }); }
+            },
+            {
+              get: () => cfg.button_color || defaultConfig.button_color,
+              set: (v) => { cfg.button_color = v; window.elementSdk.setConfig({ button_color: v }); }
+            }
+          ],
+          borderables: [],
+          fontEditable: {
+            get: () => cfg.font_family || defaultConfig.font_family,
+            set: (v) => { cfg.font_family = v; window.elementSdk.setConfig({ font_family: v }); }
+          },
+          fontSizeable: undefined
+        }),
+        mapToEditPanelValues: (cfg) => new Map([
+          ['recipient_name', cfg.recipient_name || defaultConfig.recipient_name],
+          ['sender_name', cfg.sender_name || defaultConfig.sender_name]
+        ])
+      });
+    }
+
+    function updateUI() {
+      const recipientName = config.recipient_name || defaultConfig.recipient_name;
+      const senderName = config.sender_name || defaultConfig.sender_name;
+      const primaryColor = config.primary_color || defaultConfig.primary_color;
+      const secondaryColor = config.secondary_color || defaultConfig.secondary_color;
+      const textColor = config.text_color || defaultConfig.text_color;
+      const fontFamily = config.font_family || defaultConfig.font_family;
+
+      // Update title
+      const mainTitle = document.getElementById('main-title');
+      if (mainTitle) mainTitle.textContent = `For You, ${recipientName}`;
+
+      // Update letter greeting
+      const letterGreeting = document.getElementById('letter-greeting');
+      if (letterGreeting) letterGreeting.textContent = `Dear ${recipientName},`;
+
+      // Update sender signature
+      const signature = document.querySelector('.love-letter .text-right p');
+      if (signature) signature.innerHTML = `- Your ${senderName} 💝`;
+
+      // Update main page background
+      const mainPage = document.getElementById('main-page');
+      if (mainPage) {
+        mainPage.style.background = `linear-gradient(135deg, ${secondaryColor} 0%, ${primaryColor}22 50%, ${primaryColor}44 100%)`;
+      }
+
+      // Update button color
+      const createBtn = document.getElementById('create-btn');
+      if (createBtn) {
+        createBtn.style.background = `linear-gradient(to right, ${primaryColor}, ${config.accent_color || defaultConfig.accent_color})`;
+      }
+
+      // Update text colors
+      document.querySelectorAll('.gradient-text').forEach(el => {
+        el.style.background = `linear-gradient(135deg, ${primaryColor} 0%, ${config.accent_color || defaultConfig.accent_color} 100%)`;
+        el.style.webkitBackgroundClip = 'text';
+        el.style.webkitTextFillColor = 'transparent';
+        el.style.backgroundClip = 'text';
+      });
+
+      // Update font
+      document.querySelectorAll('.font-quicksand').forEach(el => {
+        el.style.fontFamily = `${fontFamily}, Quicksand, sans-serif`;
+      });
+    }
+
+    function renderFlowers() {
+      const grid = document.getElementById('flower-grid');
+      grid.innerHTML = flowers.map(flower => `
+        <div class="flower-card bg-white/80 backdrop-blur-sm rounded-2xl p-4 md:p-6 text-center shadow-lg ${selectedFlowers.includes(flower.id) ? 'selected ring-4 ring-pink-400' : ''}"
+          onclick="toggleFlower(${flower.id})" data-flower-id="${flower.id}">
+          <div class="text-5xl md:text-6xl mb-3 float-animation" style="animation-delay: ${flower.id * 0.1}s;">
+            ${flower.emoji}
+          </div>
+          <h3 class="font-playfair text-lg md:text-xl text-pink-800 font-semibold mb-1">${flower.name}</h3>
+          <p class="font-quicksand text-sm text-pink-600">${flower.meaning}</p>
+          ${selectedFlowers.includes(flower.id) ? '<div class="mt-2 text-green-500 text-xl">✓</div>' : ''}
+        </div>
+      `).join('');
+    }
+
+    function toggleFlower(id) {
+      const index = selectedFlowers.indexOf(id);
+      if (index > -1) {
+        selectedFlowers.splice(index, 1);
+      } else {
+        selectedFlowers.push(id);
+      }
+      renderFlowers();
+      updateSelectionCount();
+      updateCreateButton();
+    }
+
+    function updateSelectionCount() {
+      const countEl = document.getElementById('selection-count');
+      countEl.innerHTML = `Selected: <span class="font-bold text-pink-600">${selectedFlowers.length}</span> flowers`;
+    }
+
+    function updateCreateButton() {
+      const btn = document.getElementById('create-btn');
+      btn.disabled = selectedFlowers.length < 3;
+    }
+
+    function createBouquet() {
+      if (selectedFlowers.length < 3) return;
+
+      // Create falling petals
+      createPetals();
+
+      // Show reveal page
+      document.getElementById('main-page').classList.add('hidden');
+      document.getElementById('reveal-page').classList.remove('hidden');
+
+      // Render bouquet
+      renderBouquet();
+    }
+
+    function renderBouquet() {
+      const display = document.getElementById('bouquet-display');
+      const selected = flowers.filter(f => selectedFlowers.includes(f.id));
+      
+      // Create circular arrangement
+      const totalFlowers = selected.length;
+      const radius = 70;
+      const centerX = 50;
+      const centerY = 40;
+      
+      display.innerHTML = selected.map((flower, i) => {
+        const angle = (i / totalFlowers) * Math.PI * 2 - Math.PI / 2;
+        const x = centerX + radius * Math.cos(angle);
+        const y = centerY + radius * Math.sin(angle);
+        
+        // Calculate stem length based on position
+        const stemLength = 120 + Math.random() * 40;
+        
+        return `
+          <div class="bouquet-stem-group" 
+            style="left: ${x}%; top: ${y}%; animation-delay: ${i * 0.1}s;">
+            <span class="text-3xl md:text-4xl bouquet-flower float-animation"
+              style="animation-delay: ${i * 0.15}s;">
+              ${flower.emoji}
+            </span>
+            <div class="stem" style="height: ${stemLength}px; animation: float 3s ease-in-out infinite; animation-delay: ${i * 0.15}s;"></div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function createPetals() {
+      for (let i = 0; i < 20; i++) {
+        setTimeout(() => {
+          const petal = document.createElement('div');
+          petal.className = 'petal';
+          petal.style.left = Math.random() * 100 + '%';
+          petal.style.animationDuration = (3 + Math.random() * 2) + 's';
+          petal.style.opacity = 0.6 + Math.random() * 0.4;
+          document.body.appendChild(petal);
+          
+          setTimeout(() => petal.remove(), 5000);
+        }, i * 100);
+      }
+    }
+
+    function goBack() {
+      document.getElementById('reveal-page').classList.add('hidden');
+      document.getElementById('main-page').classList.remove('hidden');
+    }
+
+    // Initialize
+    renderFlowers();
+    updateUI();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9d4fb88e9185b2d8',t:'MTc3MjI3OTYwMC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
